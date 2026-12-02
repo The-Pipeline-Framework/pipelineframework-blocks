@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.JsonNode;
 import io.smallrye.mutiny.Uni;
 import jakarta.enterprise.context.ApplicationScoped;
 import org.pipelineframework.config.pipeline.PipelineJson;
@@ -87,7 +87,7 @@ public final class ValidateOpenApiMappingProposalService
     }
 
     private static JsonNode collectionItems(JsonNode schema, String side) {
-        if (!"array".equals(schema.path("type").asText()) || !schema.path("items").isObject()) {
+        if (!"array".equals(schema.path("type").asString()) || !schema.path("items").isObject()) {
             throw new IllegalArgumentException("HTTP " + side + " collection path must select an array schema");
         }
         return schema.path("items");

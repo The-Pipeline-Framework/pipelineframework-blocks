@@ -10,7 +10,7 @@
         <dependency><groupId>org.pipelineframework</groupId><artifactId>graphql-connector</artifactId><version>${pipelineframework.connectors.version}</version></dependency>
         <dependency><groupId>org.pipelineframework</groupId><artifactId>pipelineframework-runtime-api</artifactId><version>${pipelineframework.contracts.version}</version></dependency>
         <dependency><groupId>io.smallrye.reactive</groupId><artifactId>mutiny</artifactId></dependency>
-        <dependency><groupId>jakarta.enterprise</groupId><artifactId>jakarta.enterprise.cdi-api</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>jakarta.cdi</groupId><artifactId>jakarta.cdi-api</artifactId><scope>provided</scope></dependency>
         <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
     </dependencies>
     <build>
