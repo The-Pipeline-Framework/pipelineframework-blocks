@@ -87,7 +87,7 @@ public final class ValidateOpenApiMappingProposalService
     }
 
     private static JsonNode collectionItems(JsonNode schema, String side) {
-        if (!"array".equals(schema.path("type").asString()) || !schema.path("items").isObject()) {
+        if (!"array".equals(schema.path("type").asString("")) || !schema.path("items").isObject()) {
             throw new IllegalArgumentException("HTTP " + side + " collection path must select an array schema");
         }
         return schema.path("items");
