@@ -40,8 +40,8 @@
         <maven.compiler.release>21</maven.compiler.release>
         <enablePreview>true</enablePreview>
         <mutiny.version>3.3.0</mutiny.version>
-        <jakarta.cdi.version>4.1.0</jakarta.cdi.version>
-        <jackson.version>2.22.3</jackson.version>
+        <jakarta.cdi.version>5.0.0</jakarta.cdi.version>
+        <jackson.version>3.1.8</jackson.version>
         <junit.version>6.1.3</junit.version>
         <pdfbox.version>3.0.7</pdfbox.version>
         <poi.version>5.5.1</poi.version>
@@ -87,12 +87,12 @@
                 <version>${mutiny.version}</version>
             </dependency>
             <dependency>
-                <groupId>jakarta.enterprise</groupId>
-                <artifactId>jakarta.enterprise.cdi-api</artifactId>
+                <groupId>jakarta.cdi</groupId>
+                <artifactId>jakarta.cdi-api</artifactId>
                 <version>${jakarta.cdi.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
+                <groupId>tools.jackson.core</groupId>
                 <artifactId>jackson-databind</artifactId>
                 <version>${jackson.version}</version>
             </dependency>

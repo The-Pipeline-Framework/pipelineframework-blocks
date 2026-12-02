@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import io.smallrye.mutiny.Uni;
 import jakarta.enterprise.context.ApplicationScoped;
 
@@ -86,7 +86,7 @@ public final class ReduceGraphQlAgentObservationService
             var errors = new ArrayList<GraphQlError>();
             for (JsonNode error : root.path("errors")) {
                 var path = new ArrayList<String>();
-                error.path("path").forEach(segment -> path.add(segment.asText()));
+                error.path("path").forEach(segment -> path.add(segment.asString()));
                 errors.add(new GraphQlError(requiredText(error, "code"), path, requiredText(error, "message")));
             }
             return new GraphQlResult(data, errors);
@@ -99,18 +99,18 @@ public final class ReduceGraphQlAgentObservationService
         if (data.isMissingNode() || data.isNull()) {
             return Optional.empty();
         }
-        if (!data.isTextual()) {
+        if (!data.isString()) {
             throw new IllegalArgumentException("GraphQL operation result data must be canonical textual JSON");
         }
-        return Optional.of(new GraphQlDataJson(data.asText()));
+        return Optional.of(new GraphQlDataJson(data.asString()));
     }
 
     private static String requiredText(JsonNode object, String field) {
         JsonNode value = object.path(field);
-        if (!value.isTextual() || value.asText().isBlank()) {
+        if (!value.isString() || value.asString().isBlank()) {
             throw new IllegalArgumentException("GraphQL observation " + field + " must be a non-blank string");
         }
-        return value.asText();
+        return value.asString();
     }
 
     private record TrustedContext(GraphQlAgentState state) {

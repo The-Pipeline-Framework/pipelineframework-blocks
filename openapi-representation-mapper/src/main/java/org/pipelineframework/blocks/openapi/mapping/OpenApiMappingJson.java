@@ -3,7 +3,8 @@ package org.pipelineframework.blocks.openapi.mapping;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
 import org.pipelineframework.config.pipeline.PipelineJson;
 
 final class OpenApiMappingJson {
@@ -17,7 +18,7 @@ final class OpenApiMappingJson {
                 throw new IllegalArgumentException(label + " must be a JSON object schema");
             }
             return value;
-        } catch (com.fasterxml.jackson.core.JsonProcessingException failure) {
+        } catch (JacksonException failure) {
             throw new IllegalArgumentException(label + " must be valid JSON", failure);
         }
     }
@@ -29,7 +30,7 @@ final class OpenApiMappingJson {
                 throw new IllegalArgumentException(label + " must be a JSON object");
             }
             return PipelineJson.mapper().writeValueAsString(value);
-        } catch (com.fasterxml.jackson.core.JsonProcessingException failure) {
+        } catch (JacksonException failure) {
             throw new IllegalArgumentException(label + " must be valid JSON", failure);
         }
     }
@@ -40,7 +41,7 @@ final class OpenApiMappingJson {
             return java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical));
         } catch (NoSuchAlgorithmException impossible) {
             throw new IllegalStateException("SHA-256 is unavailable", impossible);
-        } catch (com.fasterxml.jackson.core.JsonProcessingException failure) {
+        } catch (JacksonException failure) {
             throw new IllegalArgumentException(label + " cannot be canonicalized", failure);
         }
     }
