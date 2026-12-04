@@ -9,7 +9,7 @@
   "definitions": [
     {
       "name": "openapi-representation-mapper",
-      "resource": "META-INF/pipeline/openapi-representation-mapper.yaml",
+      "resource": "META-INF/pipeline/openapi-representation-mapper.tpl",
       "requires": {
         "mapping.model": { "kind": "QUERY" }
       }

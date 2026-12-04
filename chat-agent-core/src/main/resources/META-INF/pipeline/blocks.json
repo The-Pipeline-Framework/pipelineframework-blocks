@@ -9,7 +9,7 @@
   "definitions": [
     {
       "name": "chat-context",
-      "resource": "META-INF/pipeline/chat-context.yaml",
+      "resource": "META-INF/pipeline/chat-context.tpl",
       "requires": {}
     }
   ]
