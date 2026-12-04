@@ -66,7 +66,7 @@ java org.pipelineframework.blocks.graphql.agent
     complete: GraphQlAgentCompletion
 
 pipeline of GraphQlAgentCompletion: graphql-agent
-  prepare GraphQlAgentState using PrepareGraphQlAgentTurnService
+  prepareGraphQlAgentTurn GraphQlAgentState
   match GraphQlAgentTurnGate
     ready:
       query GraphQlAgentTurn using llm.decide/decide@1 (
@@ -83,7 +83,7 @@ pipeline of GraphQlAgentCompletion: graphql-agent
       match GraphQlAgentDecision
         call:
           dynamic AgentCall using "Decide GraphQL operation"
-          reduce OperationObservation using ReduceGraphQlAgentObservationService
+          reduceGraphQlAgentObservation OperationObservation
           match GraphQlAgentProgress
             recur:
               pipeline GraphQlAgentState using self

@@ -64,4 +64,4 @@ java org.pipelineframework.blocks.chat
 bind PrepareChatTurnService = java org.pipelineframework.blocks.chat.PrepareChatTurnService
 
 pipeline of ChatPrompt: chat-context
-  select ChatState using PrepareChatTurnService terminal
+  prepareChatTurn ChatState terminal

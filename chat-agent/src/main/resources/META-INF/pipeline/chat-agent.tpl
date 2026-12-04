@@ -19,5 +19,5 @@ pipeline of ChatResult: chat-agent
         """
     )
   )
-  propose ChatCompletion using CompleteChatTurnService
-  finish ChatResult using FinishChatResultService terminal
+  completeChatTurn ChatCompletion
+  finish ChatResult terminal

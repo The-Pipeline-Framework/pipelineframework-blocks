@@ -45,7 +45,7 @@ pipeline of ChatResult: chat-agent-query
   match ChatToolDecision
     call:
       dynamic AgentCall using "Decide reply, Query, or handoff"
-      carry OperationObservation using ReduceChatQueryObservationService
+      reduceChatQueryObservation OperationObservation
       query ChatSynthesisPrompt using llm.synthesize/decide@1 (
         config = (
           modelInputExcludes = [state],
@@ -57,8 +57,8 @@ pipeline of ChatResult: chat-agent-query
         )
       )
     handoff:
-      propose HandoffCall using ProposeChatHandoffService terminal
+      proposeChatHandoff HandoffCall terminal
     complete:
       bypass
-  propose ChatCompletion using CompleteChatTurnService
-  finish ChatResult using FinishChatResultService terminal
+  completeChatTurn ChatCompletion
+  finish ChatResult terminal

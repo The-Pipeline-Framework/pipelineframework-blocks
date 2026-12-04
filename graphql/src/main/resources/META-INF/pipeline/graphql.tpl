@@ -8,11 +8,11 @@ bind CanonicalizeGraphQlMutationService = java org.pipelineframework.blocks.grap
 bind NormalizeGraphQlResponseService = java org.pipelineframework.blocks.graphql.NormalizeGraphQlResponseService
 
 pipeline of GraphQlResult: graphql-query
-  canonicalize GraphQlQueryRequest using CanonicalizeGraphQlQueryService
+  canonicalizeGraphQlQuery GraphQlQueryRequest
   query GraphQlQueryRequest using graphql.read/execute.query@1 (capture = [operationKey, variablesJson])
-  normalize GraphQlResponse using NormalizeGraphQlResponseService
+  normalize GraphQlResponse
 
 pipeline of GraphQlResult: graphql-mutation
-  canonicalize GraphQlMutationRequest using CanonicalizeGraphQlMutationService
+  canonicalizeGraphQlMutation GraphQlMutationRequest
   command GraphQlMutationRequest using graphql.write/execute.mutation@1
-  normalize GraphQlResponse using NormalizeGraphQlResponseService
+  normalize GraphQlResponse

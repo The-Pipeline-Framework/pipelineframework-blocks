@@ -42,7 +42,7 @@ bind PrepareOpenApiMappingTurnService = java org.pipelineframework.blocks.openap
 bind ValidateOpenApiMappingProposalService = java org.pipelineframework.blocks.openapi.mapping.ValidateOpenApiMappingProposalService
 
 pipeline of OpenApiRepresentationMappingProposal: openapi-representation-mapper
-  prepare OpenApiMappingState using PrepareOpenApiMappingTurnService
+  prepareOpenApiMappingTurn OpenApiMappingState
   match OpenApiMappingTurnGate
     ready:
       query OpenApiMappingTurn using mapping.model/decide@1 (
@@ -52,7 +52,7 @@ pipeline of OpenApiRepresentationMappingProposal: openapi-representation-mapper
           completion = (field = mappingOptionsJson, state = state)
         )
       )
-      validate OpenApiMappingCandidate using ValidateOpenApiMappingProposalService
+      validateOpenApiMappingProposal OpenApiMappingCandidate
       match OpenApiMappingProgress
         recur:
           pipeline OpenApiMappingState using self

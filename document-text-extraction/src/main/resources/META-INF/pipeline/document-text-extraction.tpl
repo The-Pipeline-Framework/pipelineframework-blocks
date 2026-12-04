@@ -22,4 +22,4 @@ java org.pipelineframework.blocks.document
 bind ExtractDocumentTextService = java org.pipelineframework.blocks.document.ExtractDocumentTextService
 
 pipeline of ExtractedDocument: document-text-extraction
-  extract DocumentFile using ExtractDocumentTextService (java = (input = MaterializedDocument, output = ExtractedDocument))
+  extractDocumentText DocumentFile (java = (input = MaterializedDocument, output = ExtractedDocument))
