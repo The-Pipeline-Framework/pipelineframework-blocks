@@ -9,7 +9,7 @@
   "definitions": [
     {
       "name": "document-text-extraction",
-      "resource": "META-INF/pipeline/document-text-extraction.yaml"
+      "resource": "META-INF/pipeline/document-text-extraction.tpl"
     }
   ]
 }

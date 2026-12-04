@@ -9,7 +9,7 @@
   "definitions": [
     {
       "name": "chat-agent-query",
-      "resource": "META-INF/pipeline/chat-agent-query.yaml",
+      "resource": "META-INF/pipeline/chat-agent-query.tpl",
       "requires": {
         "llm.decide": { "kind": "QUERY" },
         "llm.synthesize": { "kind": "QUERY" }

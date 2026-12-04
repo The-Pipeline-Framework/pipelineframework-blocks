@@ -9,14 +9,14 @@
   "definitions": [
     {
       "name": "graphql-query",
-      "resource": "META-INF/pipeline/graphql.yaml",
+      "resource": "META-INF/pipeline/graphql.tpl",
       "requires": {
         "graphql.read": { "kind": "QUERY" }
       }
     },
     {
       "name": "graphql-mutation",
-      "resource": "META-INF/pipeline/graphql.yaml",
+      "resource": "META-INF/pipeline/graphql.tpl",
       "requires": {
         "graphql.write": { "kind": "COMMAND" }
       }
