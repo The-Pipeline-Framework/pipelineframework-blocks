@@ -56,8 +56,8 @@ pipeline of ChatResult: chat-agent-query
             """
         )
       )
-    handoff:
-      proposeChatHandoff HandoffCall terminal
+    handoff of ChatResult:
+      proposeChatHandoff HandoffCall
     complete:
       bypass
   completeChatTurn ChatCompletion
