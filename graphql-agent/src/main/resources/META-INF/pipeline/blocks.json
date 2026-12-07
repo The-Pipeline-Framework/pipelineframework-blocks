@@ -9,7 +9,7 @@
   "definitions": [
     {
       "name": "graphql-agent",
-      "resource": "META-INF/pipeline/graphql-agent.yaml",
+      "resource": "META-INF/pipeline/graphql-agent.tpl",
       "requires": {
         "llm.decide": { "kind": "QUERY" },
         "graphql.read": { "kind": "QUERY" },

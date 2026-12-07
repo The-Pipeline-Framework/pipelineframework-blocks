@@ -9,7 +9,7 @@
   "definitions": [
     {
       "name": "chat-agent",
-      "resource": "META-INF/pipeline/chat-agent.yaml",
+      "resource": "META-INF/pipeline/chat-agent.tpl",
       "requires": { "llm.reply": { "kind": "QUERY" } }
     }
   ]
