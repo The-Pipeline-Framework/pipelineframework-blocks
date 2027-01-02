@@ -6,7 +6,7 @@
 
     <groupId>org.pipelineframework</groupId>
     <artifactId>pipeline-blocks</artifactId>
-    <version>27.1.1</version>
+    <version>27.1.2-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>The Pipeline Framework Blocks</name>
     <description>Packaged reusable pipeline Blocks for The Pipeline Framework</description>
@@ -34,8 +34,8 @@
     </scm>
 
     <properties>
-        <pipelineframework.contracts.version>27.1.1</pipelineframework.contracts.version>
-        <pipelineframework.connectors.version>27.1.1</pipelineframework.connectors.version>
+        <pipelineframework.contracts.version>27.1.2-SNAPSHOT</pipelineframework.contracts.version>
+        <pipelineframework.connectors.version>27.1.2-SNAPSHOT</pipelineframework.connectors.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
         <mutiny.version>3.3.0</mutiny.version>
